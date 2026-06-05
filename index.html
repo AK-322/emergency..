@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Alert System</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100vh;
+margin:0;
+background:#f4f4f9;
+}
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+text-align:center;
+max-width:400px;
+width:100%;
+}
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:16px;
+}
+.danger-btn{
+background:#ff3333;
+color:white;
+border:none;
+font-size:22px;
+font-weight:bold;
+border-radius:50%;
+width:150px;
+height:150px;
+cursor:pointer;
+margin-top:20px;
+}
+.note{
+font-size:12px;
+color:#777;
+margin-top:15px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Emergency Contacts</h2>
+<p>Enter 3 phone numbers (with country codes):</p>
+
+<input type="tel" id="contact1" placeholder="Contact 1">
+<input type="tel" id="contact2" placeholder="Contact 2">
+<input type="tel" id="contact3" placeholder="Contact 3">
+
+<button class="danger-btn" onclick="sendEmergencyAlert()">DANGER</button>
+
+<p class="note">Opens SMS app with emergency message.</p>
+</div>
+
+<script>
+window.onload=function(){
+if(localStorage.getItem('num1')) document.getElementById('contact1').value=localStorage.getItem('num1');
+if(localStorage.getItem('num2')) document.getElementById('contact2').value=localStorage.getItem('num2');
+if(localStorage.getItem('num3')) document.getElementById('contact3').value=localStorage.getItem('num3');
+};
+
+function sendEmergencyAlert(){
+const num1=document.getElementById('contact1').value.trim();
+const num2=document.getElementById('contact2').value.trim();
+const num3=document.getElementById('contact3').value.trim();
+
+localStorage.setItem('num1',num1);
+localStorage.setItem('num2',num2);
+localStorage.setItem('num3',num3);
+
+const numbers=[num1,num2,num3].filter(n=>n!=='');
+
+if(numbers.length===0){
+alert('Please enter at least one phone number.');
+return;
+}
+
+const message=encodeURIComponent('I am in danger! Please help me.');
+window.location.href=`sms:${numbers.join(';')}?body=${message}`;
+}
+</script>
+</body>
+</html>
